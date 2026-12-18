@@ -72,6 +72,143 @@
       "tagline": "Geophysical slices as documents: GPR, ERT and more",
       "type": "mixed",
       "version": "0.1.0"
+    },
+    {
+      "archive_hash": "sha256:28b4acbb60eba51ebe3df2bde896ed1ce64a9862cc4972e998e865dc858ee8f3",
+      "archive_size": 59187,
+      "archive_url": "https://extensions.extendedmatrix.org/quote-0.1.0.zip",
+      "content_hash": "sha256:b3867b153485ba5e4d86e37fd86b4089fe03722c9d32a6bb9c3c3272d43c8cd1",
+      "em_api_min": "1.2",
+      "id": "quote",
+      "license": [
+        "SPDX:CC-BY-4.0",
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "maintainer": "Emanuel Demetrescu (CNR-ISPC)",
+      "name": "Quote",
+      "permissions": {
+        "files": "Reads rasters and contours, writes the DEM, contours, mesh"
+      },
+      "requires": {
+        "core": {
+          "em": ">=1.6,<1.7"
+        },
+        "vocabularies": [
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/spot-height-type/",
+            "version": "^0.1"
+          }
+        ]
+      },
+      "schema_version": "1.0.0",
+      "sections": {
+        "code": {
+          "capabilities": [
+            "read-graph",
+            "write-graph"
+          ],
+          "digest": "sha256:d48345af8fb016b1e21a96e17128a228db5900d44d6e128ef77a6e2f16f6da9b",
+          "hosts": [
+            "emstudio",
+            "blender",
+            "server"
+          ],
+          "module": "quote",
+          "permissions": {
+            "files": "Reads rasters and contours, writes the DEM, contours, mesh"
+          },
+          "platforms": [],
+          "version": "0.1.0"
+        },
+        "data": {
+          "digest": "sha256:b1aaf95c8c13787b7eec3109b4c573ea63e7e288c22cefb88c394a39f26780de",
+          "version": "0.1.0",
+          "vocabularies": [
+            {
+              "digest": "sha256:50e3252495d41e7fa5436b18ae652ad0d5236754d023c6cf46917c53f1c429e6",
+              "fascia": "A",
+              "license": "SPDX:CC-BY-4.0",
+              "scheme": "https://w3id.org/extendedmatrix/profile/quote/vocab/categorie-metro-c/",
+              "version": "0.1.0"
+            }
+          ]
+        }
+      },
+      "tagline": "Spot heights from cores, maps and testimonies",
+      "type": "mixed",
+      "version": "0.1.0"
+    },
+    {
+      "archive_hash": "sha256:f9eef56ea63a2467eabb8c8f6ac8f639c790b695a7fb9c1127bfd1a937e00e26",
+      "archive_size": 49728,
+      "archive_url": "https://extensions.extendedmatrix.org/starc-0.1.0.zip",
+      "content_hash": "sha256:8d91755d98661993ff821a029d0d6cd934534f823a41fe0fb8a14ed522928e41",
+      "em_api_min": "1.2",
+      "id": "starc",
+      "license": [
+        "SPDX:CC-BY-4.0",
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "maintainer": "Emanuel Demetrescu (CNR-ISPC)",
+      "name": "STARC · The Cyprus Institute",
+      "permissions": {
+        "files": "Reads the XML records the person chooses (STARC, Derynia)"
+      },
+      "requires": {
+        "core": {
+          "em": ">=1.6,<1.7"
+        }
+      },
+      "schema_version": "1.0.0",
+      "sections": {
+        "code": {
+          "capabilities": [
+            "read-graph",
+            "write-graph"
+          ],
+          "digest": "sha256:8d08f759af3396d2220ac1dc80d86956b26c9e3d13ad9aa7ab899e1e4ea543ef",
+          "hosts": [
+            "emstudio",
+            "blender"
+          ],
+          "module": "starc",
+          "permissions": {
+            "files": "Reads the XML records the person chooses (STARC, Derynia)"
+          },
+          "platforms": [],
+          "version": "0.1.0"
+        },
+        "data": {
+          "digest": "sha256:6f6848c206d11a4b3a4134c302406f8aaba945d9be2049c44156480209bf2540",
+          "version": "0.1.0",
+          "vocabularies": [
+            {
+              "digest": "sha256:603fc747ea4d782dfc6feb593475e26bc3a057a184dfb47da595bcedd816c2ad",
+              "fascia": "A",
+              "license": "SPDX:CC-BY-4.0",
+              "scheme": "https://w3id.org/extendedmatrix/profile/starc/vocab/materials/",
+              "version": "0.1.0"
+            },
+            {
+              "digest": "sha256:4b1569d5dae5daa4fc34fc4c021710d8b8ce2c0655008d2473cb20732dc0f1a8",
+              "fascia": "A",
+              "license": "SPDX:CC-BY-4.0",
+              "scheme": "https://w3id.org/extendedmatrix/profile/starc/vocab/condition/",
+              "version": "0.1.0"
+            },
+            {
+              "digest": "sha256:483290c2f0e27faa99dff04ebaea07c448e2bc6e1b596f6b94c075735fa70c5c",
+              "fascia": "A",
+              "license": "SPDX:CC-BY-4.0",
+              "scheme": "https://w3id.org/extendedmatrix/profile/starc/vocab/types/",
+              "version": "0.1.0"
+            }
+          ]
+        }
+      },
+      "tagline": "STARC and Derynia XML records into EM, mapped on CIDOC",
+      "type": "mixed",
+      "version": "0.1.0"
     }
   ],
   "version": "v1"
