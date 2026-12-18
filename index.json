@@ -139,10 +139,10 @@
       "version": "0.1.0"
     },
     {
-      "archive_hash": "sha256:f9eef56ea63a2467eabb8c8f6ac8f639c790b695a7fb9c1127bfd1a937e00e26",
-      "archive_size": 49728,
+      "archive_hash": "sha256:6bb66aecbb20540a1903331bf66d1f1b4cd943a1b881f2b1f94084cb56de0101",
+      "archive_size": 49857,
       "archive_url": "https://extensions.extendedmatrix.org/starc-0.1.0.zip",
-      "content_hash": "sha256:8d91755d98661993ff821a029d0d6cd934534f823a41fe0fb8a14ed522928e41",
+      "content_hash": "sha256:7823c2fa72aac766bb2e622096d1180a3f3b9945ec97db523a0f5bf225e16fef",
       "em_api_min": "1.2",
       "id": "starc",
       "license": [
