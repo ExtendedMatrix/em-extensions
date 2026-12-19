@@ -139,17 +139,17 @@
       "version": "0.1.0"
     },
     {
-      "archive_hash": "sha256:6bb66aecbb20540a1903331bf66d1f1b4cd943a1b881f2b1f94084cb56de0101",
-      "archive_size": 49857,
-      "archive_url": "https://extensions.extendedmatrix.org/starc-0.1.0.zip",
-      "content_hash": "sha256:7823c2fa72aac766bb2e622096d1180a3f3b9945ec97db523a0f5bf225e16fef",
+      "archive_hash": "sha256:613fca49cb3f4078d84ae5da0a0881c75b8e516a31128c6d89c0ad5301588066",
+      "archive_size": 54182,
+      "archive_url": "https://extensions.extendedmatrix.org/starc-0.2.0.zip",
+      "content_hash": "sha256:7992c91fb6f4ccbf3823a64b0881faf615e8ec4b4f2010f9f5219d8834b82da5",
       "em_api_min": "1.2",
       "id": "starc",
       "license": [
         "SPDX:CC-BY-4.0",
         "SPDX:GPL-3.0-or-later"
       ],
-      "maintainer": "Emanuel Demetrescu (CNR-ISPC)",
+      "maintainer": "Emanuel Demetrescu (CNR-ISPC); Valentina Vassallo, Sorin Hermon (The Cyprus Institute)",
       "name": "STARC · The Cyprus Institute",
       "permissions": {
         "files": "Reads the XML records the person chooses (STARC, Derynia)"
@@ -166,7 +166,7 @@
             "read-graph",
             "write-graph"
           ],
-          "digest": "sha256:8d08f759af3396d2220ac1dc80d86956b26c9e3d13ad9aa7ab899e1e4ea543ef",
+          "digest": "sha256:b6ea20a38f8b77398773db73233fe0c6776be97ccd924076d0c3f2188e9369ed",
           "hosts": [
             "emstudio",
             "blender"
@@ -176,11 +176,11 @@
             "files": "Reads the XML records the person chooses (STARC, Derynia)"
           },
           "platforms": [],
-          "version": "0.1.0"
+          "version": "0.2.0"
         },
         "data": {
-          "digest": "sha256:6f6848c206d11a4b3a4134c302406f8aaba945d9be2049c44156480209bf2540",
-          "version": "0.1.0",
+          "digest": "sha256:6caf493a0c0aa10860713a8c46d1144b410f6ae6e89846057b864ca04325ca55",
+          "version": "0.2.0",
           "vocabularies": [
             {
               "digest": "sha256:603fc747ea4d782dfc6feb593475e26bc3a057a184dfb47da595bcedd816c2ad",
@@ -208,7 +208,7 @@
       },
       "tagline": "STARC and Derynia XML records into EM, mapped on CIDOC",
       "type": "mixed",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ],
   "version": "v1"
