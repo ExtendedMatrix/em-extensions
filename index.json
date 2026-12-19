@@ -139,10 +139,10 @@
       "version": "0.1.0"
     },
     {
-      "archive_hash": "sha256:8d1439b2f5421bb4c2047829e92add567c834ba36b031e93c3a470ddaa647ced",
-      "archive_size": 60163,
-      "archive_url": "https://extensions.extendedmatrix.org/starc-0.4.0.zip",
-      "content_hash": "sha256:c1ddcfc9812703f0d8d0d1d565b75b80db1f426e44ec4836be58ffc87ec04c8c",
+      "archive_hash": "sha256:722ef72faf9153db7adfce0fb20b19f959a8c8049269996d8e68eae8e2949728",
+      "archive_size": 61021,
+      "archive_url": "https://extensions.extendedmatrix.org/starc-0.4.1.zip",
+      "content_hash": "sha256:323112099cc23cb2ba631f7824e9c1592957be8e6d060a063a6c0a3989e3f5f7",
       "em_api_min": "1.2",
       "id": "starc",
       "license": [
@@ -166,7 +166,7 @@
             "read-graph",
             "write-graph"
           ],
-          "digest": "sha256:6097b84d2422fa14a3e4dc6fa9194ce4f584ff0c4f44b3ec671b715ad345d611",
+          "digest": "sha256:e619d681aeb05a69c3be23b3571d968bafaf149e16a75aa73391ddaeff9f6b4b",
           "hosts": [
             "emstudio",
             "blender"
@@ -176,11 +176,11 @@
             "files": "Reads the XML records the person chooses (STARC, Derynia)"
           },
           "platforms": [],
-          "version": "0.4.0"
+          "version": "0.4.1"
         },
         "data": {
-          "digest": "sha256:0bde996dd8a8bc00368b1d1960299f8382db4e4099b94019f378b7263db4f6c8",
-          "version": "0.4.0",
+          "digest": "sha256:5bfc868caf141b52e570d3c56b7e5cd7d8a7a46f3ac6ebc03b9101c0bec333b5",
+          "version": "0.4.1",
           "vocabularies": [
             {
               "digest": "sha256:603fc747ea4d782dfc6feb593475e26bc3a057a184dfb47da595bcedd816c2ad",
@@ -208,7 +208,7 @@
       },
       "tagline": "STARC and Derynia XML records into EM, mapped on CIDOC",
       "type": "mixed",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   ],
   "version": "v1"
