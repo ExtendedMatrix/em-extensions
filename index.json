@@ -2,10 +2,10 @@
   "blocklist": [],
   "data": [
     {
-      "archive_hash": "sha256:868a6656ae00ebb29ebc13fcdf128ef1ab5bdaeeed4d93a571bfb4463bca4fd0",
-      "archive_size": 105307,
-      "archive_url": "https://extensions.extendedmatrix.org/geofisica-0.1.0.zip",
-      "content_hash": "sha256:a1ef8fcc765c5fecaecb1ab4f507a4c7bbc33bd24a065cb6b3a8a0d85b826c70",
+      "archive_hash": "sha256:df210cb0180b287f665874625fba2b41e3b6b71ce3183f065bce55e047a240ff",
+      "archive_size": 105325,
+      "archive_url": "https://extensions.extendedmatrix.org/geofisica-0.1.1.zip",
+      "content_hash": "sha256:20aa7cf04a340be618f2a6f93d77fe4995da41c98920b401284786d088d3375c",
       "em_api_min": "1.2",
       "id": "geofisica",
       "license": [
@@ -42,8 +42,8 @@
           "version": "0.1.0"
         },
         "data": {
-          "digest": "sha256:7676bfe00108255bcd5ba35af78fb645b213b9c70424aa6150146a0bacc3a896",
-          "version": "0.1.0",
+          "digest": "sha256:a129d05afa35469142bcb3d43cfbc629298d8db7cdc237185eadafd36aafbd89",
+          "version": "0.1.1",
           "vocabularies": [
             {
               "digest": "sha256:150c69f30981aa2be662ba40c4f4f20aeb4f80072d3963407b84f073e8de4352",
@@ -71,13 +71,13 @@
       },
       "tagline": "Geophysical slices as documents: GPR, ERT and more",
       "type": "mixed",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
-      "archive_hash": "sha256:28b4acbb60eba51ebe3df2bde896ed1ce64a9862cc4972e998e865dc858ee8f3",
-      "archive_size": 59187,
-      "archive_url": "https://extensions.extendedmatrix.org/quote-0.1.0.zip",
-      "content_hash": "sha256:b3867b153485ba5e4d86e37fd86b4089fe03722c9d32a6bb9c3c3272d43c8cd1",
+      "archive_hash": "sha256:c0ee7b114267e766ac11faca9ce87eb1d61463caada8254e4c13c9c7dffc9aa2",
+      "archive_size": 59205,
+      "archive_url": "https://extensions.extendedmatrix.org/quote-0.1.1.zip",
+      "content_hash": "sha256:5e0f237835971c4b1f5f813f52ec0b9d8bf943c805e33311d12a37abcea12725",
       "em_api_min": "1.2",
       "id": "quote",
       "license": [
@@ -121,8 +121,8 @@
           "version": "0.1.0"
         },
         "data": {
-          "digest": "sha256:b1aaf95c8c13787b7eec3109b4c573ea63e7e288c22cefb88c394a39f26780de",
-          "version": "0.1.0",
+          "digest": "sha256:2da2381423293d07c4c19c67328e42571b2197af25ce0d2ed745a1d385fbcede",
+          "version": "0.1.1",
           "vocabularies": [
             {
               "digest": "sha256:50e3252495d41e7fa5436b18ae652ad0d5236754d023c6cf46917c53f1c429e6",
@@ -136,13 +136,13 @@
       },
       "tagline": "Spot heights from cores, maps and testimonies",
       "type": "mixed",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
-      "archive_hash": "sha256:3d37413d3dc2183c7bd5fd5055f52da17af1c8dbe26d4e37b722622868e5a13b",
-      "archive_size": 61972,
-      "archive_url": "https://extensions.extendedmatrix.org/starc-0.4.2.zip",
-      "content_hash": "sha256:6be71bc329a3d094c9e7b03db0130e383eafc1dffc66d9e461b46e2f5529f621",
+      "archive_hash": "sha256:eca6bbeb8e31e629bd5db75eb1e5c911fd3721391a858a05b73ad9658a36419e",
+      "archive_size": 62732,
+      "archive_url": "https://extensions.extendedmatrix.org/starc-0.4.5.zip",
+      "content_hash": "sha256:cbbf5d85e67b533c9fefa37f0cd6ebde2b635fef70349acbc67c76fa7eb6bba2",
       "em_api_min": "1.2",
       "id": "starc",
       "license": [
@@ -166,7 +166,7 @@
             "read-graph",
             "write-graph"
           ],
-          "digest": "sha256:9ad21a51035dd5e479336615193c4d83bef2a6b3e4e790ebad304a1805f0505d",
+          "digest": "sha256:77a5a698422cf4edc5363244751db44385d6de42569343108e7c850498b16894",
           "hosts": [
             "emstudio",
             "blender"
@@ -176,11 +176,11 @@
             "files": "Reads the XML records the person chooses (STARC, Derynia)"
           },
           "platforms": [],
-          "version": "0.4.2"
+          "version": "0.4.5"
         },
         "data": {
-          "digest": "sha256:fe79ad3f86839c3a88fdc465d5bfcbb3ef7f8f7db6c678a126c01f5c50b0b4d9",
-          "version": "0.4.2",
+          "digest": "sha256:d729ca2d4b4aba9c48f8602199d3ff58aa1beae9320ff25941f8eef38ac2a81a",
+          "version": "0.4.5",
           "vocabularies": [
             {
               "digest": "sha256:603fc747ea4d782dfc6feb593475e26bc3a057a184dfb47da595bcedd816c2ad",
@@ -208,7 +208,7 @@
       },
       "tagline": "STARC and Derynia XML records into EM, mapped on CIDOC",
       "type": "mixed",
-      "version": "0.4.2"
+      "version": "0.4.5"
     }
   ],
   "version": "v1"

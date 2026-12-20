@@ -68,7 +68,7 @@ def test_packages_and_plugins_listed_with_their_sections(frame, tmp_path):
     assert res["ok"], res["problems"]
     data = json.loads((root / "index.json").read_text(encoding="utf-8"))["data"]
     assert [(e["id"], e["type"]) for e in data] == [("esempio-statuaria", "community-package"), ("facemesh_fit", "plugin")]
-    assert data[0]["archive_url"] == generate.BASE_URL + "esempio-statuaria-0.1.0.zip"
+    assert data[0]["archive_url"] == generate.BASE_URL + "esempio-statuaria-0.1.1.zip"
     assert set(data[0]["sections"]) == {"data"} and set(data[1]["sections"]) == {"code"}
     assert (tmp_path / "dist" / "index.html").is_file() and (tmp_path / "dist" / "facemesh_fit-0.3.0.zip").is_file()
     # the same sources, the same bytes: --check passes; a hand-edited index does not
@@ -97,7 +97,7 @@ def test_the_signature_of_dist(frame, tmp_path):
     assert res["ok"], res["problems"]
     assert (root / "index.json").read_bytes() == plain
     assert (tmp_path / "dist" / "index.json.minisig").is_file()
-    assert (tmp_path / "dist" / "esempio-statuaria-0.1.0.zip.minisig").is_file()
+    assert (tmp_path / "dist" / "esempio-statuaria-0.1.1.zip.minisig").is_file()
     assert S.verify_repository(tmp_path / "dist", [sk.public])["ok"]
     # minisign.pub committed: the key is required, and must be that one
     (root / generate.PUBLIC_KEY).write_text(sk.public.text(), encoding="utf-8")
@@ -121,14 +121,14 @@ def test_the_place_of_a_plugin(frame, tmp_path):
 @needs_examples
 def test_what_only_a_repository_sees_fails_the_index(frame, tmp_path):
     """The two forms of the synthetic example in one repository: the mixed
-    one carries data 0.1.0 with another content (its profile.json does not
+    one carries data 0.1.1 with another content (its profile.json does not
     offer facemesh_fit, the other does): the same version, two contents."""
     root, emp = frame
     shutil.copytree(EXAMPLES / "esempio-statuaria", emp / "profiles" / "esempio-statuaria")
     shutil.copytree(EXAMPLES / "esempio-statuaria-misto", emp / "profiles" / "esempio-statuaria-misto")
     res = generate.generate(emp, root=root, out=tmp_path / "dist")
     assert "index_section_reused" in _codes(res)
-    assert [e["version"] for e in res["index"]["data"]] == ["0.1.0"]
+    assert [e["version"] for e in res["index"]["data"]] == ["0.1.1"]
 
 
 @needs_examples
