@@ -74,10 +74,101 @@
       "version": "0.1.1"
     },
     {
-      "archive_hash": "sha256:c0ee7b114267e766ac11faca9ce87eb1d61463caada8254e4c13c9c7dffc9aa2",
-      "archive_size": 59205,
-      "archive_url": "https://extensions.extendedmatrix.org/quote-0.1.1.zip",
-      "content_hash": "sha256:5e0f237835971c4b1f5f813f52ec0b9d8bf943c805e33311d12a37abcea12725",
+      "archive_hash": "sha256:f42e19456037c7c54718f6d20f3586752f4105708acce38b0d01d39e42e335f3",
+      "archive_size": 40610,
+      "archive_url": "https://extensions.extendedmatrix.org/pyarchinit-0.1.0.zip",
+      "content_hash": "sha256:61e8547dc9488e3c1ff45b1a5dc7e71c2d3e9855fa80b18cf3bacdab65d67d42",
+      "em_api_min": "1.2",
+      "id": "pyarchinit",
+      "license": [
+        "SPDX:CC-BY-4.0"
+      ],
+      "maintainer": "Enzo Cocca (pyArchInit), Emanuel Demetrescu (CNR-ISPC)",
+      "name": "pyArchInit",
+      "requires": {
+        "core": {
+          "em": ">=1.6,<1.7"
+        },
+        "vocabularies": [
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.3/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.4/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.6/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.7/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.8/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.9/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.10/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.11/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.12/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.13/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.14/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.15/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.19/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/201.201/",
+            "version": ">=5.21.0-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/202.202/",
+            "version": ">=5.21.0-alpha"
+          }
+        ]
+      },
+      "schema_version": "1.0.0",
+      "sections": {
+        "data": {
+          "digest": "sha256:aeed3b9963985d05d7bbaf15e3c59fb68dc5bf451d542babb747dfd156edd19d",
+          "version": "0.1.0",
+          "vocabularies": []
+        }
+      },
+      "tagline": "The SU sheets of pyArchInit into EM, and back",
+      "type": "community-package",
+      "version": "0.1.0"
+    },
+    {
+      "archive_hash": "sha256:29962927dc46e7ede2dc7f0ac4552f8c9d2c2a114eacd80e8eb6903ac53428f7",
+      "archive_size": 59244,
+      "archive_url": "https://extensions.extendedmatrix.org/quote-0.1.2.zip",
+      "content_hash": "sha256:a4e5442926a132869961db0b6d42d82e0778c2e52b9a1004039c5da28a38dfa9",
       "em_api_min": "1.2",
       "id": "quote",
       "license": [
@@ -121,8 +212,8 @@
           "version": "0.1.0"
         },
         "data": {
-          "digest": "sha256:2da2381423293d07c4c19c67328e42571b2197af25ce0d2ed745a1d385fbcede",
-          "version": "0.1.1",
+          "digest": "sha256:59ff9132e778972dc4425b0a0cfbf3e603019579df62b37884d71d4b05db844e",
+          "version": "0.1.2",
           "vocabularies": [
             {
               "digest": "sha256:50e3252495d41e7fa5436b18ae652ad0d5236754d023c6cf46917c53f1c429e6",
@@ -136,13 +227,13 @@
       },
       "tagline": "Spot heights from cores, maps and testimonies",
       "type": "mixed",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
-      "archive_hash": "sha256:eca6bbeb8e31e629bd5db75eb1e5c911fd3721391a858a05b73ad9658a36419e",
-      "archive_size": 62732,
-      "archive_url": "https://extensions.extendedmatrix.org/starc-0.4.5.zip",
-      "content_hash": "sha256:cbbf5d85e67b533c9fefa37f0cd6ebde2b635fef70349acbc67c76fa7eb6bba2",
+      "archive_hash": "sha256:a6cd9d62b3c0c4aa3631a7aa81088055f50ae41b1e4268f2f3d2bb535c5e7816",
+      "archive_size": 62995,
+      "archive_url": "https://extensions.extendedmatrix.org/starc-0.4.6.zip",
+      "content_hash": "sha256:3852f4d0697353f69509098dbf298de4180e27b0e6c7d778606528efd040935d",
       "em_api_min": "1.2",
       "id": "starc",
       "license": [
@@ -179,8 +270,8 @@
           "version": "0.4.5"
         },
         "data": {
-          "digest": "sha256:d729ca2d4b4aba9c48f8602199d3ff58aa1beae9320ff25941f8eef38ac2a81a",
-          "version": "0.4.5",
+          "digest": "sha256:67f8e833af4832febc6976bb3520720ebb56130825d8928363f2c3575638c848",
+          "version": "0.4.6",
           "vocabularies": [
             {
               "digest": "sha256:603fc747ea4d782dfc6feb593475e26bc3a057a184dfb47da595bcedd816c2ad",
@@ -208,7 +299,7 @@
       },
       "tagline": "STARC and Derynia XML records into EM, mapped on CIDOC",
       "type": "mixed",
-      "version": "0.4.5"
+      "version": "0.4.6"
     }
   ],
   "version": "v1"
