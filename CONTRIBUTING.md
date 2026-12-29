@@ -1,5 +1,40 @@
 # Contributing
 
+## Which of the three is yours?
+
+| You have | It is | It goes to |
+|---|---|---|
+| tables, spreadsheets or XML records to bring into EM; the vocabularies, properties, recording sheet or colours of a community | **a package of data** (a profile): declarations, no code | [em-profiles](https://github.com/ExtendedMatrix/em-profiles) |
+| a command, a reader of a file format, a check, a panel, a computation | **a plugin**: Python that runs in EMStudio, in Blender or on a node | here, `plugins/<id>/`; or in em-profiles, inside the package, when it serves only that package |
+| a program that must talk with EMStudio while both are open | **a connector**: a plugin that keeps the conversation going | here, as a plugin |
+
+**Begin with data.** A package of data runs no code, so it asks nobody for trust, it
+is read by every tool of EM, and its curators can correct it without programming. A
+mapping file is enough to bring in a table: s3Dgraphy already has the readers for
+SQLite, XLSX, CSV and XML. The guide is
+[The data provider's guide](https://github.com/ExtendedMatrix/em-profiles/blob/main/docs/data-provider.md) (in Italian:
+[La guida di chi porta i dati](https://github.com/ExtendedMatrix/em-profiles/blob/main/docs/data-provider.it.md)).
+
+**Add code when a declaration cannot say it**: a format nobody reads yet, a
+computation (an interpolation, a statistic), a gesture that saves work. The
+[STARC](https://github.com/ExtendedMatrix/em-profiles/tree/main/profiles/starc)
+package shows the order: nine mappings that work by themselves, and a small plugin
+that recognises which one an XML file needs.
+
+**A connector is for a live dialogue**: a selection made in one program that lights up
+in the other, a change that arrives at once, as between EMStudio and EM Tools in
+Blender. Most programs do not need one. **pyArchInit does not**: it writes an em.json
+file, deposits it with its images on a StratiGraph node through the REST door, and
+EMStudio opens the result. Whoever works in the two programs at different moments
+needs a file or a room, not a connector.
+
+**Glyphs.** The glyphs of the EM node types belong to the language and are declared in
+[s3Dgraphy](https://github.com/ExtendedMatrix/s3Dgraphy): a new one is proposed there,
+and the editor decides. A package may bring its colour schemes; it does not redraw a
+unit of EM.
+
+Not sure yet? [Contributing to Extended Matrix](https://docs.extendedmatrix.org/en/1.6/onboarding.html) shows all the ways.
+
 ## A community package
 
 It goes to [ExtendedMatrix/em-profiles](https://github.com/ExtendedMatrix/em-profiles)
