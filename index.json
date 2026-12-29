@@ -74,10 +74,10 @@
       "version": "0.1.1"
     },
     {
-      "archive_hash": "sha256:f42e19456037c7c54718f6d20f3586752f4105708acce38b0d01d39e42e335f3",
-      "archive_size": 40610,
-      "archive_url": "https://extensions.extendedmatrix.org/pyarchinit-0.1.0.zip",
-      "content_hash": "sha256:61e8547dc9488e3c1ff45b1a5dc7e71c2d3e9855fa80b18cf3bacdab65d67d42",
+      "archive_hash": "sha256:94b1a67665f13408a11c5e9aae21610d742f39409678b6852551f87f3bf2ffbf",
+      "archive_size": 121729,
+      "archive_url": "https://extensions.extendedmatrix.org/pyarchinit-0.4.0.zip",
+      "content_hash": "sha256:fc3c89b60ca982e8aecde0ce3a7ebf55d67fe0275f006ba322d7ffe0b24ac7db",
       "em_api_min": "1.2",
       "id": "pyarchinit",
       "license": [
@@ -91,78 +91,327 @@
         },
         "vocabularies": [
           {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/campioni/4.1/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/documentazione/9.1/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/documentazione/9.2/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/inventario-materiali/3.1/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/inventario-materiali/3.2/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/inventario-materiali/3.3/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/inventario-materiali/3.4/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/inventario-materiali/3.5/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/inventario-materiali/3.7/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/sito/1.1/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.1/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.2/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.3/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.4/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.5/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.6/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.9/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.10/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.11/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.12/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.13/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.14/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/6.15/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.1/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.2/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.4/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.5/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.6/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.9/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.10/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.11/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.12/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/10.13/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.3/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.4/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.6/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.7/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.8/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.9/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.10/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.11/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.12/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.13/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.14/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.15/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/2.19/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/201.201/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
           },
           {
             "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/202.202/",
-            "version": ">=5.21.0-alpha"
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/12.1/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/12.2/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/12.3/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/12.4/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/12.5/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/12.6/",
+            "version": ">=5.33.5-alpha"
+          },
+          {
+            "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/12.7/",
+            "version": ">=5.33.5-alpha"
           }
         ]
       },
       "schema_version": "1.0.0",
       "sections": {
         "data": {
-          "digest": "sha256:aeed3b9963985d05d7bbaf15e3c59fb68dc5bf451d542babb747dfd156edd19d",
-          "version": "0.1.0",
-          "vocabularies": []
+          "digest": "sha256:0a7b0f17632c3225cbcc5d3f45c571a17b6e6ca56c78b2f94fe5ef315048d701",
+          "version": "0.4.0",
+          "vocabularies": [
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:4d647cfb5a817c8aa5ab76c92e254d70b79b3706df62f73f8a2e8af3c58a5595",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-campioni.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/campioni/",
+              "version": "5.33.5-alpha"
+            },
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:eed179849e8c7df72b3fea1391e93c00c1f1d91982815d616c8e179e4bbb19d5",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-documentazione.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/documentazione/",
+              "version": "5.33.5-alpha"
+            },
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:b0c4ea196f41a40cd6487bc9a3a59982c0d35b1c05236c3de63536df9b941cf7",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-inventario-materiali.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/inventario-materiali/",
+              "version": "5.33.5-alpha"
+            },
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:445c2a6e87633624b936ffe281730753e987d28cb826793d04f0cea03400c159",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-sito.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/sito/",
+              "version": "5.33.5-alpha"
+            },
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:05e8fccde58a0eed40f085ed69ec567e8a90838cc3a159d77999bbf53d829126",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-struttura.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/struttura/",
+              "version": "5.33.5-alpha"
+            },
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:ad951e89e19ae4e4fa207dca751a9d9929dd611fedf840dbcdbd061f5ba8ae82",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-tma.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/tma/",
+              "version": "5.33.5-alpha"
+            },
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:4d9e6632e3c646effb464692761c305127b75cebee18426d86f648bc10f2053e",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-us.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/us/",
+              "version": "5.33.5-alpha"
+            },
+            {
+              "fascia": "C",
+              "fetch": {
+                "digest": "sha256:a7c0eb823cb86e985bf3f84f70a2fec0d9e01eda122e49fc440364e947b73577",
+                "terms": "https://github.com/ExtendedMatrix/vocabularies/blob/pyarchinit-5.33.5/LICENSING.md",
+                "url": "https://raw.githubusercontent.com/ExtendedMatrix/vocabularies/pyarchinit-5.33.5/skos/pyarchinit-ut.ttl"
+              },
+              "license": "SPDX:GPL-2.0-or-later",
+              "scheme": "https://w3id.org/extendedmatrix/vocab/pyarchinit/ut/",
+              "version": "5.33.5-alpha"
+            }
+          ]
         }
       },
-      "tagline": "The SU sheets of pyArchInit into EM, and back",
+      "tagline": "The sheets of pyArchInit into EM, and back",
       "type": "community-package",
-      "version": "0.1.0"
+      "version": "0.4.0"
     },
     {
       "archive_hash": "sha256:29962927dc46e7ede2dc7f0ac4552f8c9d2c2a114eacd80e8eb6903ac53428f7",
