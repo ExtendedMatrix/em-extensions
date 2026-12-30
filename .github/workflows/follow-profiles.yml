@@ -1,6 +1,8 @@
-# When em-profiles moves, the index that follows it arrives here as a pull request (one, on the
-# branch follow/em-profiles). The editor merges it; the push on main then signs and publishes, as
-# always (index.yml). Nothing here merges, and no secret is needed beyond GitHub's own token.
+# When a source of the packages moves (em-profiles, or a curator's repository: sources.json), the
+# index that follows arrives here as a pull request (one for all the sources, on the branch
+# follow/em-profiles). If one source is broken there is no pull request, and the run says which.
+# The editor merges it; the push on main then signs and publishes, as always (index.yml). Nothing
+# here merges, and no secret is needed beyond GitHub's own token.
 name: follow-profiles
 on:
   schedule:
@@ -23,15 +25,11 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: ExtendedMatrix/em-profiles
-          ref: main
-          path: em-profiles
-          persist-credentials: false
-      - name: has em-profiles moved since sources.lock.json?
+      - name: every source, at the head of its branch
+        run: python3 tools/sources.py fetch --into .sources
+      - name: has a source moved since sources.lock.json?
         id: moved
-        run: python3 tools/follow_profiles.py moved --em-profiles em-profiles
+        run: python3 tools/follow_profiles.py moved --sources .sources
       - if: steps.moved.outputs.moved == 'true'
         uses: actions/setup-python@v5
         with:
@@ -39,14 +37,14 @@ jobs:
       - if: steps.moved.outputs.moved == 'true'
         run: pip install -r requirements.txt
       - if: steps.moved.outputs.moved == 'true'
-        name: the index of the new em-profiles
+        name: the index of the sources as they are now
         id: prepare
-        run: python tools/follow_profiles.py prepare --em-profiles em-profiles --proposal proposal
+        run: python tools/follow_profiles.py prepare --sources .sources --proposal proposal
       # the same checks as index.yml, before the pull request exists
       - if: steps.prepare.outputs.proposal == 'true'
-        run: python tools/generate.py --em-profiles em-profiles --check
+        run: python tools/generate.py --sources .sources --check
       - if: steps.prepare.outputs.proposal == 'true'
-        run: pytest -q
+        run: pytest -q tests
       - if: steps.prepare.outputs.proposal == 'true'
         uses: actions/upload-artifact@v4
         with:

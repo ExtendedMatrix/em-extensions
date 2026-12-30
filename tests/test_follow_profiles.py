@@ -14,6 +14,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import follow_profiles as F  # noqa: E402
 import generate  # noqa: E402
+import sources as S  # noqa: E402
 
 EXAMPLES = REPO.parent / "em-profiles" / "examples"
 needs_examples = pytest.mark.skipif(not EXAMPLES.is_dir(), reason="em-profiles is not beside this repository")
@@ -37,7 +38,7 @@ def entry(eid, version, content="a", **more):
 
 @pytest.fixture
 def frame(tmp_path, monkeypatch):
-    """This repository's frame at the lock of an empty em-profiles, both under git."""
+    """This repository's frame at the lock (in its first form) of an empty em-profiles, both under git."""
     for k in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"):
         monkeypatch.delenv(k, raising=False)
     emp = tmp_path / "em-profiles"
@@ -49,6 +50,8 @@ def frame(tmp_path, monkeypatch):
     (root / "plugins").mkdir(parents=True)
     for n in ("blocklist.json", "reviewed.json"):
         shutil.copy(REPO / n, root / n)
+    (root / "sources.json").write_text(json.dumps({"sources": [
+        {"repo": S.EM_PROFILES, "path": "profiles", "packages": "*", "curators": "CODEOWNERS"}]}), encoding="utf-8")
     (root / ".gitignore").write_text("dist/\n", encoding="utf-8")
     (root / "index.json").write_text('{"version": "v1", "blocklist": [], "data": []}', encoding="utf-8")
     (root / "sources.lock.json").write_text(json.dumps({"em-profiles": head}, indent=2) + "\n", encoding="utf-8")
@@ -67,12 +70,14 @@ def test_what_changes_is_said_in_plain_words():
     ch = F.changes(old, new)
     assert ch == {"moved": [("a", "0.1.0", "0.2.0")], "enter": [("e", "0.1.0")], "leave": [("b", "1.0")],
                   "other": [("c", "2.0")]}
-    assert F.title(ch) == "The index follows em-profiles: a 0.1.0 → 0.2.0; e 0.1.0 enters; b leaves; c 2.0, its entry"
-    text = F.body(ch, "1" * 40, "2" * 40)
+    emp = [S.Source(S.EM_PROFILES, "profiles", commit=n * 40) for n in "12"]
+    what = F.news(emp[:1], emp[1:])
+    assert F.title(ch, what) == "The index follows em-profiles: a 0.1.0 → 0.2.0; e 0.1.0 enters; b leaves; c 2.0, its entry"
+    text = F.body(ch, what, {i: S.EM_PROFILES for i in "ace"})
     assert "**a**: from 0.1.0 to 0.2.0" in text and "commit/" + "2" * 40 in text
     assert "compare/" + "1" * 40 + "..." + "2" * 40 in text
     many = dict(ch, enter=[(f"package-{n}", "0.1.0") for n in range(20)])
-    assert F.title(many) == "The index follows em-profiles: 23 packages change"
+    assert F.title(many, what) == "The index follows em-profiles: 23 packages change"
 
 
 def test_a_version_already_in_the_index_never_changes_content():
@@ -111,7 +116,8 @@ def test_ahead_with_a_valid_package(frame, capsys):
     head = commit(emp, "a package")
     assert F.main(["prepare", "--em-profiles", str(emp), "--proposal", str(proposal)]) == 0
     assert "proposal=true" in capsys.readouterr().out
-    assert json.loads((proposal / "sources.lock.json").read_text(encoding="utf-8"))["em-profiles"] == head
+    assert json.loads((proposal / "sources.lock.json").read_text(encoding="utf-8")) == {
+        "sources": [{"repo": S.EM_PROFILES, "path": "profiles", "commit": head}]}
     data = json.loads((proposal / "index.json").read_text(encoding="utf-8"))["data"]
     assert [e["id"] for e in data] == ["esempio-statuaria"]
     assert "esempio-statuaria" in (proposal / "title.txt").read_text(encoding="utf-8")
@@ -209,6 +215,28 @@ def test_a_proposal_the_editor_closed_stays_closed(github):
     assert propose("2" * 40, "b") == 0 and calls[-1] == ("pr", "create")
     prs[0]["state"] = "CLOSED"
     assert propose("2" * 40, "b", "--again") == 0 and calls[-1] == ("pr", "create")
+
+
+def test_a_proposal_closed_comes_back_when_any_source_moves(github):
+    root, origin, prs, calls, propose = github
+    proposal = root.parent / "proposal"
+
+    def two(ours, theirs):
+        git(root, "switch", "-q", "main")
+        proposal.mkdir(exist_ok=True)
+        lock = [S.Source(S.EM_PROFILES, "profiles", commit=ours), S.Source("a/b", commit=theirs)]
+        (proposal / "index.json").write_text(ours + theirs, encoding="utf-8")
+        (proposal / "sources.lock.json").write_text(S.dumps_lock(lock), encoding="utf-8")
+        (proposal / "title.txt").write_text("a title\n", encoding="utf-8")
+        (proposal / "body.md").write_text(
+            F.body({"moved": [], "enter": [], "leave": [], "other": []}, F.news([], lock), {}), encoding="utf-8")
+        calls.clear()
+        return F.main(["open", "--proposal", str(proposal)])
+
+    assert two("1" * 40, "2" * 40) == 0 and calls[-1] == ("pr", "create")
+    prs[0]["state"] = "CLOSED"
+    assert two("1" * 40, "2" * 40) == 0 and calls == [("pr", "list")]
+    assert two("1" * 40, "3" * 40) == 0 and calls[-1] == ("pr", "create") and len(prs) == 2
 
 
 def test_when_github_does_not_let_workflows_open_pull_requests(github, monkeypatch, capsys):

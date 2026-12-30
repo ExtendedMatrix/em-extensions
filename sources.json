@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "repo": "ExtendedMatrix/em-profiles",
+      "branch": "main",
+      "path": "profiles",
+      "packages": "*",
+      "curators": "CODEOWNERS"
+    }
+  ]
+}

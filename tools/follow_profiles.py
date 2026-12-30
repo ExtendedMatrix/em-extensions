@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""The index follows em-profiles by itself: the steps of
+"""The index follows its sources by itself — em-profiles and the repositories
+of the curators, all those of ``sources.json``: the steps of
 ``.github/workflows/follow-profiles.yml``, here so that they can be tried on
 any machine.
 
-    python tools/follow_profiles.py moved   --em-profiles PATH
-    python tools/follow_profiles.py prepare --em-profiles PATH --proposal DIR
+    python tools/sources.py fetch --into DIR
+    python tools/follow_profiles.py moved   --sources DIR
+    python tools/follow_profiles.py prepare --sources DIR --proposal DIR
     python tools/follow_profiles.py open    --proposal DIR [--again]
 
-``moved``    is the checkout of em-profiles at another commit than
-             ``sources.lock.json``? (standard library only)
+``moved``    is a source at another commit than ``sources.lock.json``, or
+             admitted and not yet there? (standard library only)
 ``prepare``  runs ``tools/generate.py --lock``. When the generator refuses, its
              messages are shown and the exit is 1. A version already in the
              index that comes back with another content is refused too: the
              generator sees one index at a time, here there are two. When the
-             index changes, DIR gets the two files, the title and the text of
+             index changes, or the list of the sources, DIR gets the two files, the title and the text of
              the pull request. When it does not, or on a refusal, the two
              files of this repository are left as they were.
 ``open``     commits the two files on the branch ``follow/em-profiles``, from
              the commit checked out, and opens the pull request or updates the
              one already open. A proposal the editor closed without merging is
-             not opened again for the same em-profiles commit, unless
+             not opened again for the same commits of the sources, unless
              ``--again``. Needs ``git`` and ``gh``; it runs no code of the
              packages (standard library only).
 
@@ -28,24 +30,23 @@ Nothing here merges: the editor does.
 from __future__ import annotations
 
 import argparse
-import contextlib
-import io
 import json
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import generate  # noqa: E402
+import sources as S  # noqa: E402
+from sources import tell  # noqa: E402
 
-BRANCH = "follow/em-profiles"
+BRANCH = "follow/em-profiles"     # the name of when the source was one: a pull request may be open on it
 INDEX = "index.json"
-FILES = (INDEX, generate.LOCK)
-PROFILES_URL = "https://github.com/ExtendedMatrix/em-profiles"
+FILES = (INDEX, S.LOCK)
 BOT = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com")
 
 
@@ -55,14 +56,6 @@ def output(name: str, value: str) -> None:
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
             f.write(f"{name}={value}\n")
-
-
-def tell(text: str) -> None:
-    """On the terminal and on the page of the run."""
-    print(text)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write(text + "\n\n")
 
 
 # -- what changes, from one index to the next ------------------------------
@@ -108,54 +101,105 @@ def reused(old: Dict, new: Dict) -> List[str]:
         if key in was and was[key] != now[key]:
             what = f"[{section}] {version}" if section else version
             out.append(f"{eid}: {what} is already in the index with another content — a version is never "
-                       "reused: give it a new version in em-profiles")
+                       "reused: give it a new version in its repository")
     return out
 
 
-def title(ch: Dict[str, List]) -> str:
+def news(before: List[S.Source], after: List[S.Source]) -> List[Tuple[S.Source, str, Optional[S.Source]]]:
+    """Every source now or before, what happened to it (``moved``, ``new``,
+    ``still``, ``gone``) and how it was."""
+    was = {s.repo: s for s in before}
+    out = []
+    for s in after:
+        old = was.pop(s.repo, None)
+        out.append((s, "new" if not old else "still" if (old.commit, old.path) == (s.commit, s.path) else "moved", old))
+    return out + [(s, "gone", s) for s in was.values()]
+
+
+def title(ch: Dict[str, List], sources: List) -> str:
     bits = [f"{i} {a} → {b}" for i, a, b in ch["moved"]] + [f"{i} {v} enters" for i, v in ch["enter"]] + \
            [f"{i} leaves" for i, _v in ch["leave"]] + [f"{i} {v}, its entry" for i, v in ch["other"]]
-    text = "The index follows em-profiles: " + ("; ".join(bits) or "the lists")
-    return text if len(text) <= 120 else f"The index follows em-profiles: {len(bits)} packages change"
+    who = ", ".join(s.name for s, what, _old in sources if what != "still") or "its sources"
+    text = f"The index follows {who}: " + (
+        "; ".join(bits) or ("the lists" if all(what in ("moved", "still") for _s, what, _old in sources) else
+                            "where the packages come from"))
+    if len(text) <= 120:
+        return text
+    text = f"The index follows {who}: {len(bits)} packages change"
+    return text if len(text) <= 120 else f"The index follows its sources: {len(bits)} packages change"
 
 
-def body(ch: Dict[str, List], before: Optional[str], head: str) -> str:
-    out = ["em-profiles has moved, and this is the index that follows it. When the editor merges this pull "
-           "request, the packages are signed and published.", ""]
-    for key, heading, line in (
-            ("moved", "Packages with a new version", lambda x: f"- **{x[0]}**: from {x[1]} to {x[2]}"),
-            ("enter", "Packages that enter the index", lambda x: f"- **{x[0]}** {x[1]}"),
-            ("leave", "Packages that leave the index", lambda x: f"- **{x[0]}** (it was at {x[1]})"),
-            ("other", "Same version, something else in the entry changes", lambda x: f"- **{x[0]}** {x[1]}")):
-        if ch[key]:
-            out += [f"### {heading}", "", *[line(x) for x in ch[key]], ""]
-    if not any(ch.values()):
-        out += ["No package changes; the rest of the index does.", ""]
-    out += [f"The em-profiles commit: {PROFILES_URL}/commit/{head}"]
-    if before:
-        out += ["", f"What changed there since the last index: {PROFILES_URL}/compare/{before}...{head}"]
-    out += ["", "**Checks.** Before opening this pull request the workflow ran `tools/generate.py --check` and "
+def body(ch: Dict[str, List], sources: List, homes: Dict[str, str]) -> str:
+    """The text of the pull request: source by source, then what leaves.
+    ``homes``: the id of a package → the repository it comes from."""
+    lines = {}
+    for i, a, b in ch["moved"]:
+        lines[i] = f"- **{i}**: from {a} to {b}"
+    for i, v in ch["enter"]:
+        lines[i] = f"- **{i}** {v} enters the index"
+    for i, v in ch["other"]:
+        lines[i] = f"- **{i}** {v}: same version, something else in its entry changes"
+    out = ["A source of the packages has moved, and this is the index that follows. When the editor merges this pull request, the packages are "
+           "signed and published.", ""]
+    for s, what, old in sources:
+        url = f"{S.GITHUB}{s.repo}"
+        out += [f"### {s.name}", ""]
+        if what == "gone":
+            out += ["It is no longer among the sources (`sources.json`).", ""]
+            continue
+        commit = f"{url}/commit/{s.commit}"
+        if what == "still":
+            out += [f"It has not moved: {commit}"]
+        elif what == "new":
+            brings = ", ".join(sorted(i for i, repo in homes.items() if repo == s.repo))
+            out += [f"A new source, read here for the first time. It brings: {brings}. Its commit: {commit}"]
+        else:
+            out += [f"Its commit now: {commit}", "",
+                    f"What changed there since the last index: {url}/compare/{old.commit}...{s.commit}"]
+        mine = [lines.pop(i) for i in sorted(lines) if homes.get(i) == s.repo]
+        out += ["", *(mine or ([] if what == "still" else ["No entry of its packages changes."])), ""]
+    if lines:
+        out += ["### Plugins of this repository", "", *[lines[i] for i in sorted(lines)], ""]
+    if ch["leave"]:
+        out += ["### Packages that leave the index", "", *[f"- **{i}** (it was at {v})" for i, v in ch["leave"]], ""]
+    out += ["**Checks.** Before opening this pull request the workflow ran `tools/generate.py --check` and "
             "`pytest -q` on these two files, and both passed. GitHub does not start the checks of a pull request "
             "opened by a workflow until somebody approves them: «Approve workflows to run», below, runs them again.",
-            "", f"Do not work on the branch `{BRANCH}`: it is written again when em-profiles moves. To refuse this "
-            "proposal, close it: it comes back only with a new commit in em-profiles."]
+            "", f"Do not work on the branch `{BRANCH}`: it is written again when a source moves. To refuse this "
+            "proposal, close it: it comes back only with a new commit in one of the sources."]
     return "\n".join(out) + "\n"
 
 
 # -- the three steps -------------------------------------------------------
 
-def moved(em_profiles: Path) -> int:
-    head = generate.git(em_profiles, "rev-parse", "HEAD")
-    if not head:
-        print(f"FAIL {em_profiles}: not a git checkout", file=sys.stderr)
+def moved(sources: Optional[Path], em_profiles: Optional[Path]) -> int:
+    root = generate.REPO
+    try:
+        admitted, locked = S.read_sources(root), {s.repo: s for s in S.read_lock(root) or []}
+    except S.SourcesError as exc:
+        tell(f"FAIL {exc}")
         return 1
-    same = head == generate.read_lock(generate.REPO).get("em-profiles")
-    output("moved", "false" if same else "true")
-    tell(f"em-profiles is at {head[:12]}: " + ("the index already follows it." if same else "the index is behind."))
+    said, behind, bad = [], False, []
+    for s in admitted:
+        place = S.checkout(s.repo, sources, em_profiles, beside=root.parent)
+        head, old = S.git(place, "rev-parse", "HEAD"), locked.pop(s.repo, None)
+        if not head:
+            bad.append(f"FAIL {s.repo}: {place} is not a git checkout")
+            continue
+        same = bool(old) and (old.commit, old.path) == (head, s.path)
+        behind = behind or not same
+        said.append(f"{s.name} is at {head[:12]}: " + ("the index already follows it." if same else
+                    "the index is behind." if old else "a new source."))
+    if bad:
+        tell("\n".join(bad))
+        return 1
+    said += [f"{s.name} is no longer among the sources." for s in locked.values()]
+    output("moved", "true" if behind or locked else "false")
+    tell("\n\n".join(said))
     return 0
 
 
-def prepare(em_profiles: Path, proposal: Path) -> int:
+def prepare(sources: Optional[Path], em_profiles: Optional[Path], proposal: Path) -> int:
     root = generate.REPO
     before = {n: (root / n).read_bytes() for n in FILES}
 
@@ -163,40 +207,43 @@ def prepare(em_profiles: Path, proposal: Path) -> int:
         for n, data in before.items():
             (root / n).write_bytes(data)
 
-    said = io.StringIO()
     try:
-        with contextlib.redirect_stdout(said):
-            code = generate.main(["--em-profiles", str(em_profiles), "--lock"])
+        res = generate.generate(em_profiles, sources=sources, root=root, lock=True)
+        generate.report(res)
+        old = json.loads(before[INDEX])
+        new = json.loads((root / INDEX).read_text(encoding="utf-8"))
+        was = S.parse_lock(before[S.LOCK].decode("utf-8"))
+        now = S.read_lock(root) or []
+    except S.SourcesError as exc:
+        put_back()
+        tell(f"FAIL {exc}")
+        return 1
     except BaseException:
-        print(said.getvalue(), end="")
         put_back()
         raise
-    print(said.getvalue(), end="")
-    old = json.loads(before[INDEX])
-    if code:
-        refusals = [x for x in said.getvalue().splitlines() if x.startswith("FAIL")]
-    else:
-        new = json.loads((root / INDEX).read_text(encoding="utf-8"))
-        refusals = [f"FAIL {x}" for x in reused(old, new)]
-    if code or refusals:
+    refusals = [p["en"] for p in res["problems"] if p["level"] == "error"] if not res["ok"] else reused(old, new)
+    if refusals:
         put_back()
-        tell("No pull request: the index cannot follow em-profiles.\n\n```\n" + "\n".join(refusals) + "\n```")
+        tell("No pull request: the index cannot follow its sources.\n\n```\n" +
+             "\n".join(f"FAIL {x}" for x in refusals) + "\n```")
         return 1
-    if (root / INDEX).read_bytes() == before[INDEX]:
+    # a source that enters, leaves or changes folder is proposed also when the index stays the same:
+    # the lock must say where the packages come from
+    if (root / INDEX).read_bytes() == before[INDEX] and \
+            {(s.repo, s.path) for s in was} == {(s.repo, s.path) for s in now}:
         put_back()
         output("proposal", "false")
-        tell("em-profiles has moved, but the index is the same: nothing to propose.")
+        tell("The sources have moved, but the index is the same: nothing to propose.")
         return 0
-    head = generate.read_lock(root)["em-profiles"]
-    ch = changes(old, new)
+    ch, what = changes(old, new), news(was, now)
     proposal.mkdir(parents=True, exist_ok=True)
     for n in FILES:
         shutil.copy(root / n, proposal / n)
-    (proposal / "title.txt").write_text(title(ch) + "\n", encoding="utf-8")
-    (proposal / "body.md").write_text(body(ch, json.loads(before[generate.LOCK]).get("em-profiles"), head),
-                                      encoding="utf-8")
+    (proposal / "title.txt").write_text(title(ch, what) + "\n", encoding="utf-8")
+    homes = {b["id"]: b["source"] for b in res["built"] if b["source"]}
+    (proposal / "body.md").write_text(body(ch, what, homes), encoding="utf-8")
     output("proposal", "true")
-    tell(title(ch))
+    tell(title(ch, what))
     return 0
 
 
@@ -210,7 +257,7 @@ def run(*args: str) -> str:
 
 def open_pr(proposal: Path, again: bool = False) -> int:
     root = generate.REPO
-    head = json.loads((proposal / generate.LOCK).read_text(encoding="utf-8"))["em-profiles"]
+    at = S.parse_lock((proposal / S.LOCK).read_text(encoding="utf-8"))
     name = (proposal / "title.txt").read_text(encoding="utf-8").strip()
     text = (proposal / "body.md").resolve()
     # a fork may have a branch of the same name: only this repository's own count
@@ -218,9 +265,10 @@ def open_pr(proposal: Path, again: bool = False) -> int:
                                      "--json", "number,state,body,url,isCrossRepository"))
            if not p["isCrossRepository"]]
     current = next((p for p in prs if p["state"] == "OPEN"), None)
-    refused = next((p for p in prs if p["state"] == "CLOSED" and f"/commit/{head}" in p["body"]), None)
+    refused = next((p for p in prs if p["state"] == "CLOSED"
+                    and all(f"/commit/{s.commit}" in p["body"] for s in at)), None)
     if refused and not current and not again:
-        tell(f"The editor closed {refused['url']} for this em-profiles commit: not opened again.")
+        tell(f"The editor closed {refused['url']} for these commits of the sources: not opened again.")
         return 0
 
     run("git", "switch", "-C", BRANCH)
@@ -228,7 +276,7 @@ def open_pr(proposal: Path, again: bool = False) -> int:
         shutil.copy(proposal / n, root / n)
     run("git", "add", *FILES)
     run("git", "-c", f"user.name={BOT[0]}", "-c", f"user.email={BOT[1]}", "commit",
-        "-m", name, "-m", f"em-profiles at {head}")
+        "-m", name, "-m", "\n".join(f"{s.name} at {s.commit}" for s in at))
     same = False
     if run("git", "ls-remote", "origin", f"refs/heads/{BRANCH}"):
         run("git", "fetch", "--depth", "1", "origin", f"refs/heads/{BRANCH}")
@@ -258,24 +306,25 @@ def open_pr(proposal: Path, again: bool = False) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="The index follows em-profiles: a pull request, never a merge")
+    ap = argparse.ArgumentParser(description="The index follows its sources: a pull request, never a merge")
     sub = ap.add_subparsers(dest="step", required=True)
     for step in ("moved", "prepare", "open"):
         p = sub.add_parser(step)
         if step != "open":
-            p.add_argument("--em-profiles", type=Path, required=True, help="a checkout of ExtendedMatrix/em-profiles")
+            p.add_argument("--sources", type=Path, help="the checkouts made by tools/sources.py fetch")
+            p.add_argument("--em-profiles", type=Path, help="a checkout of ExtendedMatrix/em-profiles, if elsewhere")
         if step != "moved":
             p.add_argument("--proposal", type=Path, required=True, help="the folder of the proposal")
         if step == "open":
             p.add_argument("--again", action="store_true", help="also when the editor closed the same proposal")
     a = ap.parse_args(argv)
     if a.step == "moved":
-        return moved(a.em_profiles)
+        return moved(a.sources, a.em_profiles)
     if a.step == "prepare":
-        return prepare(a.em_profiles, a.proposal)
+        return prepare(a.sources, a.em_profiles, a.proposal)
     try:
         return open_pr(a.proposal, a.again)
-    except RuntimeError as exc:
+    except (RuntimeError, S.SourcesError) as exc:
         tell(f"FAIL {exc}")
         return 1
 

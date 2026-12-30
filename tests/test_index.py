@@ -13,11 +13,16 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
 
 import generate  # noqa: E402
+import sources as S  # noqa: E402
 
 X = pytest.importorskip("s3dgraphy.extensions")
 EM_PROFILES = REPO.parent / "em-profiles"
 EXAMPLES = EM_PROFILES / "examples"
 needs_examples = pytest.mark.skipif(not EXAMPLES.is_dir(), reason="em-profiles is not beside this repository")
+
+
+EM_PROFILES_ALONE = {"repo": "ExtendedMatrix/em-profiles", "path": "profiles", "packages": "*",
+                     "curators": "CODEOWNERS"}
 
 
 @pytest.fixture
@@ -31,6 +36,7 @@ def frame(tmp_path):
     (root / "plugins").mkdir()
     (root / ".github").mkdir()
     (root / ".github" / "CODEOWNERS").write_text("/tools/ @zalmoxes-laran\n", encoding="utf-8")
+    (root / "sources.json").write_text(json.dumps({"sources": [EM_PROFILES_ALONE]}), encoding="utf-8")
     emp = tmp_path / "em-profiles"
     (emp / "profiles").mkdir(parents=True)
     return root, emp
@@ -44,16 +50,16 @@ def test_the_committed_index_is_a_listing_api_v1_index():
     doc = json.loads((REPO / "index.json").read_text(encoding="utf-8"))
     assert doc["version"] == "v1" and isinstance(doc["blocklist"], list) and isinstance(doc["data"], list)
     assert X.validate_index(doc).ok
-    lock = json.loads((REPO / "sources.lock.json").read_text(encoding="utf-8"))
-    assert re.match(r"^[0-9a-f]{40}$", lock["em-profiles"])
+    admitted = {s.repo for s in S.read_sources(REPO)}
+    assert S.EM_PROFILES in admitted and {s.repo for s in S.read_lock(REPO)} <= admitted
 
 
 @pytest.mark.skipif(not (EM_PROFILES / "profiles").is_dir(), reason="em-profiles is not beside this repository")
 def test_the_committed_index_is_the_one_the_sources_give(tmp_path):
-    """What the CI checks (there, em-profiles is checked out at the lock)."""
-    head = generate.git(EM_PROFILES, "rev-parse", "HEAD")
-    if head != generate.read_lock().get("em-profiles"):
-        pytest.skip("the em-profiles beside this one is not at the commit of sources.lock.json")
+    """What the CI checks (there, every source is checked out at the lock)."""
+    for s in S.read_lock(REPO):
+        if S.git(S.checkout(s.repo, None), "rev-parse", "HEAD") != s.commit:
+            pytest.skip(f"the {s.name} beside this repository is not at the commit of sources.lock.json")
     res = generate.generate(EM_PROFILES, out=tmp_path / "dist", check=True)
     assert res["ok"], res["problems"]
 
@@ -169,7 +175,8 @@ def test_who_may_review_follows_d6(frame, tmp_path):
     def with_rows(*rows):
         (root / "reviewed.json").write_text(json.dumps({"reviewed": [
             dict(id="facemesh_fit", digest=digest, on="2026-11-19", **r) for r in rows]}), encoding="utf-8")
-        return generate.review_checks(root, emp)
+        source = S.read_sources(root)[0]
+        return generate.review_checks(root, generate.community(source, emp))
 
     assert with_rows({"by": "@zalmoxes-laran", "as": "editor"}) == []
     assert with_rows({"by": "@curatore", "as": "curator:esempio-statuaria"}) == []

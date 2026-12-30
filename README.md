@@ -30,12 +30,22 @@ EM Tools for Blender, a script with `from s3dgraphy import em`.
 
 Every archive the index names is **built** from its sources by the CI and
 served beside the index (`index.html` lists them to download or drag into
-the Extensions window). The sources are two:
+the Extensions window). They come from three places:
 
 | from | what |
 |---|---|
-| [ExtendedMatrix/em-profiles](https://github.com/ExtendedMatrix/em-profiles) `profiles/<id>/`, at the commit in `sources.lock.json` | **community packages** — data only, or data with the code that serves them (mixed) |
+| [ExtendedMatrix/em-profiles](https://github.com/ExtendedMatrix/em-profiles) `profiles/<id>/` | **community packages** — data only, or data with the code that serves them (mixed) |
+| the repository of a curator, admitted by the editors in `sources.json` | the **community packages** named there, of the same two kinds |
 | this repository, `plugins/<id>/` | **plugins** — code without data |
+
+A package has **two possible homes**, and one at a time. em-profiles is the home of
+the small packages and of those of the CNR, and the editors keep it. A large package
+may live in a repository of its curator, who decides there about everything. Either
+way the door is this index: a new version arrives here as a pull request, and it is
+published when the editor merges it. `sources.json` says which repositories are
+admitted, which packages each may bring and who their curators are;
+`sources.lock.json` says at which commit of each this index was made. To ask for a
+source to be admitted: [CONTRIBUTING.md](CONTRIBUTING.md#a-package-in-your-own-repository).
 
 An entry carries Blender's fields (`id`, `version`, `name`, `tagline`,
 `maintainer`, `type`, `license`, `archive_url`, `archive_hash`,
@@ -74,7 +84,8 @@ python -m s3dgraphy.extensions review add dist/<id>-<version>.zip --reviewed . -
 
 and the CI checks it: `by` is the GitHub handle CODEOWNERS knows; `editor`
 is an owner of `/reviewed.json` here; `curator:<package>` an owner of
-`/profiles/<package>/` in em-profiles, the package requiring the plugin (or
+`/profiles/<package>/` in em-profiles or, when the package lives in its curator's
+repository, one of its `curators` in `sources.json`; the package requiring the plugin (or
 being it, for a mixed package's own code); an author of `plugins/<id>/` does
 not review it alone.
 
@@ -93,8 +104,12 @@ a withdrawn id is never listed.
 ## How it is made
 
 ```
-python tools/generate.py [--em-profiles ../em-profiles] [--check] [--lock] [--lang it]
+python tools/sources.py fetch --lock          # every source at its commit, in .sources/
+python tools/generate.py --sources .sources [--check] [--lock] [--lang it]
 ```
+
+(With one source, a copy of em-profiles beside this repository is enough, and
+`--sources` can be left out.)
 
 1. every source folder is built with `python -m s3dgraphy.extensions build`
    — deterministic: the same folder gives the same bytes;
@@ -103,19 +118,24 @@ python tools/generate.py [--em-profiles ../em-profiles] [--check] [--lock] [--la
    repository what only a repository sees: a version of a section reused
    with another content, a vocabulary version with two contents, a
    vocabulary copied from the package that owns it, `requires` in a cycle;
+   an id found in two sources is refused, and so is a package that
+   `sources.json` does not name for the repository it is in;
 3. `index.json` at the root is **committed**: a pull request shows the change
    of the index, hash by hash, to whoever reviews it. The CI runs
    `--check` and fails when the committed index is not the one the sources
    give; on `main` it publishes `dist/` to GitHub Pages.
 
 A new version of a package reaches the index by itself. Once an hour this
-repository looks at em-profiles; when it has moved and the index changes, a pull
-request arrives here that says which packages change version, which enter and which
-leave. The editor reads it and merges it, and the packages are signed and
-published. If a package is not valid no pull request arrives: the page of the run
-(*Actions ▸ follow-profiles*) says why, and there *Run workflow* looks at once,
-without waiting for the hour. The steps are in `tools/follow_profiles.py`; by hand,
-`tools/generate.py --lock` still writes the index and the lock.
+repository looks at all the sources; when one has moved and the index changes, a pull
+request arrives here that says, source by source, which packages change version and
+which enter, and then which leave. There is one pull request at a time, for all the
+sources. The editor reads it and merges it, and the packages are signed and
+published. If a source cannot be read, or one of its packages is not valid, no pull
+request arrives, for the other sources either: the page of the run
+(*Actions ▸ follow-profiles*) says which source and why, and there *Run workflow*
+looks at once, without waiting for the hour. The steps are in `tools/follow_profiles.py`; by hand,
+`tools/sources.py fetch` and then `tools/generate.py --sources .sources --lock` write
+the index and the lock.
 
 ## Good practice — the stamp on derived artifacts
 

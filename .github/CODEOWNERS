@@ -9,11 +9,13 @@
 /LICENSING.md       @zalmoxes-laran
 /.github/           @zalmoxes-laran
 /index.json         @zalmoxes-laran
+/sources.json       @zalmoxes-laran
 /sources.lock.json  @zalmoxes-laran
 /blocklist.json     @zalmoxes-laran
 /reviewed.json      @zalmoxes-laran
 /tools/             @zalmoxes-laran
 /tests/             @zalmoxes-laran
+/pytest.ini         @zalmoxes-laran
 
 # Plugins
 # /plugins/<id>/    @<author> @<author>   ← one line per plugin

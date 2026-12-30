@@ -9,28 +9,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: the em-profiles commit this index is made from
-        id: lock
-        run: echo "sha=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["em-profiles"])')" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        with:
-          repository: ExtendedMatrix/em-profiles
-          ref: ${{ steps.lock.outputs.sha }}
-          path: em-profiles
+      - name: every source of the packages, at its commit in sources.lock.json
+        run: python3 tools/sources.py fetch --lock --into .sources
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: the committed index.json is the index of these sources
-        run: python tools/generate.py --em-profiles em-profiles --check
-      - run: pytest -q
+        run: python tools/generate.py --sources .sources --check
+      # only tests/: the code of a source never runs here, before the signature least of all
+      - run: pytest -q tests
       # X8 · on main, dist/ signed with the secret key (minisign over archive_hash); with minisign.pub
       # committed, a missing or other key fails here, before anything is published
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         name: the signatures of the archives and of the index
         env:
           EM_EXTENSIONS_SIGNING_KEY: ${{ secrets.EM_EXTENSIONS_SIGNING_KEY }}
-        run: python tools/generate.py --em-profiles em-profiles --check --sign
+        run: python tools/generate.py --sources .sources --check --sign
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
