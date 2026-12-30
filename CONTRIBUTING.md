@@ -39,9 +39,13 @@ Not sure yet? [Contributing to Extended Matrix](https://docs.extendedmatrix.org/
 
 It goes to [ExtendedMatrix/em-profiles](https://github.com/ExtendedMatrix/em-profiles)
 (`profiles/<id>/`), with its curators; a package with code too (mixed) as
-well, because its code is reviewed with its data. Once merged there, a pull
-request here moves `sources.lock.json` to that commit and commits the new
-`index.json` (`python tools/generate.py --lock`).
+well, because its code is reviewed with its data.
+
+**To publish a new version**, merge it in em-profiles: there is nothing to do here.
+Within an hour or so the pull request of the index arrives in this repository by
+itself; when the editor merges it, the package is published. If it does not arrive,
+the package was refused, or its version is one already used: the reason is written
+in [the last run](https://github.com/ExtendedMatrix/em-extensions/actions/workflows/follow-profiles.yml).
 
 ## A plugin (code without data)
 

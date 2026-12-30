@@ -1,0 +1,76 @@
+# When em-profiles moves, the index that follows it arrives here as a pull request (one, on the
+# branch follow/em-profiles). The editor merges it; the push on main then signs and publishes, as
+# always (index.yml). Nothing here merges, and no secret is needed beyond GitHub's own token.
+name: follow-profiles
+on:
+  schedule:
+    - cron: "17 * * * *"   # once an hour, away from the start of the hour, when GitHub is busiest
+  workflow_dispatch:       # by hand: it also opens again a proposal the editor had closed
+permissions: {}
+concurrency:
+  group: follow-profiles
+jobs:
+  prepare:
+    # reads the packages, runs the generator and the tests: no right to write
+    if: github.repository == 'ExtendedMatrix/em-extensions'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      proposal: ${{ steps.prepare.outputs.proposal }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ExtendedMatrix/em-profiles
+          ref: main
+          path: em-profiles
+          persist-credentials: false
+      - name: has em-profiles moved since sources.lock.json?
+        id: moved
+        run: python3 tools/follow_profiles.py moved --em-profiles em-profiles
+      - if: steps.moved.outputs.moved == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.moved.outputs.moved == 'true'
+        run: pip install -r requirements.txt
+      - if: steps.moved.outputs.moved == 'true'
+        name: the index of the new em-profiles
+        id: prepare
+        run: python tools/follow_profiles.py prepare --em-profiles em-profiles --proposal proposal
+      # the same checks as index.yml, before the pull request exists
+      - if: steps.prepare.outputs.proposal == 'true'
+        run: python tools/generate.py --em-profiles em-profiles --check
+      - if: steps.prepare.outputs.proposal == 'true'
+        run: pytest -q
+      - if: steps.prepare.outputs.proposal == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: proposal
+          path: proposal
+          retention-days: 7
+  propose:
+    # writes the branch and the pull request: runs nothing that comes from the packages
+    needs: prepare
+    if: needs.prepare.outputs.proposal == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal
+      - name: open the pull request, or update the one already open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGAIN: ${{ github.event_name == 'workflow_dispatch' && '--again' || '' }}
+        run: python3 tools/follow_profiles.py open --proposal "$RUNNER_TEMP/proposal" $AGAIN

@@ -108,9 +108,14 @@ python tools/generate.py [--em-profiles ../em-profiles] [--check] [--lock] [--la
    `--check` and fails when the committed index is not the one the sources
    give; on `main` it publishes `dist/` to GitHub Pages.
 
-A new version of a package in em-profiles reaches the index with a pull
-request here that runs `tools/generate.py --lock` (the em-profiles commit in
-`sources.lock.json`) and commits `index.json`.
+A new version of a package reaches the index by itself. Once an hour this
+repository looks at em-profiles; when it has moved and the index changes, a pull
+request arrives here that says which packages change version, which enter and which
+leave. The editor reads it and merges it, and the packages are signed and
+published. If a package is not valid no pull request arrives: the page of the run
+(*Actions ▸ follow-profiles*) says why, and there *Run workflow* looks at once,
+without waiting for the hour. The steps are in `tools/follow_profiles.py`; by hand,
+`tools/generate.py --lock` still writes the index and the lock.
 
 ## Good practice — the stamp on derived artifacts
 
