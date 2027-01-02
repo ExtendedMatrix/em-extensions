@@ -74,10 +74,10 @@
       "version": "0.1.2"
     },
     {
-      "archive_hash": "sha256:0edade2009ad6b5cadf794fff21c8cc1dbb3c46dc714f03c53a25251f81fa53a",
-      "archive_size": 229659,
-      "archive_url": "https://extensions.extendedmatrix.org/pyarchinit-0.6.0.zip",
-      "content_hash": "sha256:9bca0e09a727a3278eff7a64aa1861b522716f4fecfa9406f8b145b1879928f4",
+      "archive_hash": "sha256:a351dbcc6fd78225317d6bb35b3b9c0a5a58b85fa852f8ae384ecb9a913d93ef",
+      "archive_size": 231647,
+      "archive_url": "https://extensions.extendedmatrix.org/pyarchinit-0.7.0.zip",
+      "content_hash": "sha256:4ca90441aa7d0a73672754a390793700da37b86a64529eb748922bc03041910f",
       "em_api_min": "1.2",
       "id": "pyarchinit",
       "license": [
@@ -93,8 +93,8 @@
       "schema_version": "1.0.0",
       "sections": {
         "data": {
-          "digest": "sha256:cad6aefd7d3e4581880cc94ac4587c16117b5dcb3de70085495e07541cb0d986",
-          "version": "0.6.0",
+          "digest": "sha256:9a820d6c7cfef26b04766db705e9f4e2dd56412a7906b4c0c4f4626660ee07c4",
+          "version": "0.7.0",
           "vocabularies": [
             {
               "digest": "sha256:4d647cfb5a817c8aa5ab76c92e254d70b79b3706df62f73f8a2e8af3c58a5595",
@@ -157,7 +157,7 @@
       },
       "tagline": "The sheets of pyArchInit into EM, and back",
       "type": "community-package",
-      "version": "0.6.0"
+      "version": "0.7.0"
     },
     {
       "archive_hash": "sha256:29962927dc46e7ede2dc7f0ac4552f8c9d2c2a114eacd80e8eb6903ac53428f7",
